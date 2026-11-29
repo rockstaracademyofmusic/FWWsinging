@@ -243,43 +243,6 @@
     color: #5eead4;
   }
 
-  .controls-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 18px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    align-items: end;
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  label {
-    font-size: 0.82rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  select {
-    background: var(--bg-card-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 0.92rem;
-    outline: none;
-  }
-
-  select:focus {
-    border-color: var(--accent);
-  }
-
   .video-stage {
     background: #050811;
     border: 1px solid var(--border);
@@ -337,22 +300,17 @@
     line-height: 1.6;
   }
 
-  .unsaved-banner {
-    display: none;
-    align-items: center;
+  .video-nav-bar {
+    padding: 12px 18px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
     justify-content: space-between;
-    gap: 12px;
-    padding: 10px 16px;
-    border-radius: 12px;
-    background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    color: #fde68a;
-    font-size: 0.88rem;
-    font-weight: 600;
   }
 
-  .unsaved-banner.show {
-    display: flex;
+  .video-nav-bar button {
+    flex: 1;
   }
 
   .action-area {
@@ -403,6 +361,54 @@
     font-size: 1rem;
     font-weight: 700;
     color: var(--accent-2);
+  }
+
+  .scoring-stage-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .scoring-cover-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(11, 16, 32, 0.92);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .scoring-cover-overlay.hidden {
+    display: none;
+  }
+
+  .cover-start-btn {
+    padding: 12px 28px;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+
+  .teacher-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .teacher-choice-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: transparent;
+    color: #fff;
   }
 
   .criteria-grid {
@@ -459,6 +465,60 @@
     padding: 0;
     font-size: 1rem;
   }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(5, 8, 17, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-card);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 16px;
+    padding: 22px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .modal-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--accent-2);
+  }
+
+  .modal-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .modal-actions button {
+    flex: 1;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+  }
 </style>
 </head>
 <body>
@@ -500,24 +560,6 @@
     </div>
   </section>
 
-  <section class="controls-card">
-    <div class="field">
-      <label for="contestantSelect">เลือกผู้เข้าประกวด</label>
-      <select id="contestantSelect"></select>
-    </div>
-    <div class="field">
-      <label for="teacherSelect">เลือกผู้ให้คะแนน (กรรมการ)</label>
-      <select id="teacherSelect"></select>
-    </div>
-    <div class="field">
-      <label>เลื่อนผู้เข้าประกวด</label>
-      <div style="display:flex; gap:8px;">
-        <button id="prevBtn" type="button" style="flex:1;">◀ ก่อนหน้า</button>
-        <button id="nextBtn" type="button" style="flex:1;">ถัดไป ▶</button>
-      </div>
-    </div>
-  </section>
-
   <section class="video-stage">
     <div class="video-top">
       <div>
@@ -527,14 +569,13 @@
       <div style="font-size:0.82rem; color:var(--muted);" id="lastSyncText">กำลังเตรียมเชื่อมต่อ...</div>
     </div>
     <div id="videoFrameWrap" class="video-frame-wrap"></div>
+    <div class="video-nav-bar">
+      <button id="prevBtn" type="button">&lt; นักเรียนก่อนหน้า</button>
+      <button id="nextBtn" type="button">นักเรียนถัดไป &gt;</button>
+    </div>
   </section>
 
-  <div id="unsavedBanner" class="unsaved-banner">
-    <span>มีการแก้ไขคะแนนที่ยังไม่ได้บันทึกลง Google Sheet</span>
-    <button id="bannerSaveBtn" type="button" class="success">บันทึกคะแนนเดี๋ยวนี้</button>
-  </div>
-
-  <section class="action-area">
+  <section id="scoringBox" class="action-area">
     <div class="judge-bar">
       <div class="judge-info">
         <strong id="activeJudgeLabel">ผู้ให้คะแนน: ครูนะ</strong>
@@ -542,73 +583,95 @@
         <span id="judgeTotalLabel" class="score-sub-total">รวมครูคนนี้: 0.0 / 40.0 คะแนน</span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="switchTeacherBtn" type="button">เปลี่ยนครูผู้ประเมิน</button>
         <button id="editToggleBtn" type="button" class="primary">ให้คะแนน</button>
         <button id="saveScoreBtn" type="button" class="success" disabled>บันทึกคะแนน</button>
       </div>
     </div>
 
-    <div class="criteria-grid">
-      <div class="criterion-box">
-        <div>
-          <div class="criterion-title">1. ความตรงของเสียง</div>
-          <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
+    <div class="scoring-stage-wrap">
+      <div id="scoringCoverOverlay" class="scoring-cover-overlay">
+        <div id="coverPromptText" style="font-size:0.95rem; font-weight:700; color:var(--text);">
+          กดปุ่ม "ให้คะแนน" เพื่อเลือกชื่อครูและเปิดหน้าให้คะแนน
         </div>
-        <div class="stepper-row">
-          <span id="valPitch" class="score-value">0.0</span>
-          <div class="stepper-btns">
-            <button type="button" class="step-btn" data-key="pitch" data-delta="-0.5" disabled>▼</button>
-            <button type="button" class="step-btn" data-key="pitch" data-delta="0.5" disabled>▲</button>
-          </div>
-        </div>
+        <button id="coverStartBtn" type="button" class="primary cover-start-btn">ให้คะแนน</button>
+        <div id="coverTeacherChoices" class="teacher-choice-row" style="display:none;"></div>
       </div>
 
-      <div class="criterion-box">
-        <div>
-          <div class="criterion-title">2. ความชัดของคำ</div>
-          <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
-        </div>
-        <div class="stepper-row">
-          <span id="valArticulation" class="score-value">0.0</span>
-          <div class="stepper-btns">
-            <button type="button" class="step-btn" data-key="articulation" data-delta="-0.5" disabled>▼</button>
-            <button type="button" class="step-btn" data-key="articulation" data-delta="0.5" disabled>▲</button>
+      <div class="criteria-grid">
+        <div class="criterion-box">
+          <div>
+            <div class="criterion-title">1. ความตรงของเสียง</div>
+            <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
+          </div>
+          <div class="stepper-row">
+            <span id="valPitch" class="score-value">0.0</span>
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" data-key="pitch" data-delta="-0.5" disabled>▼</button>
+              <button type="button" class="step-btn" data-key="pitch" data-delta="0.5" disabled>▲</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="criterion-box">
-        <div>
-          <div class="criterion-title">3. ความมั่นใจ</div>
-          <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
-        </div>
-        <div class="stepper-row">
-          <span id="valConfidence" class="score-value">0.0</span>
-          <div class="stepper-btns">
-            <button type="button" class="step-btn" data-key="confidence" data-delta="-0.5" disabled>▼</button>
-            <button type="button" class="step-btn" data-key="confidence" data-delta="0.5" disabled>▲</button>
+        <div class="criterion-box">
+          <div>
+            <div class="criterion-title">2. ความชัดของคำ</div>
+            <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
+          </div>
+          <div class="stepper-row">
+            <span id="valArticulation" class="score-value">0.0</span>
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" data-key="articulation" data-delta="-0.5" disabled>▼</button>
+              <button type="button" class="step-btn" data-key="articulation" data-delta="0.5" disabled>▲</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="criterion-box">
-        <div>
-          <div class="criterion-title">4. เสน่ห์ของเสียง</div>
-          <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
+        <div class="criterion-box">
+          <div>
+            <div class="criterion-title">3. ความมั่นใจ</div>
+            <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
+          </div>
+          <div class="stepper-row">
+            <span id="valConfidence" class="score-value">0.0</span>
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" data-key="confidence" data-delta="-0.5" disabled>▼</button>
+              <button type="button" class="step-btn" data-key="confidence" data-delta="0.5" disabled>▲</button>
+            </div>
+          </div>
         </div>
-        <div class="stepper-row">
-          <span id="valCharm" class="score-value">0.0</span>
-          <div class="stepper-btns">
-            <button type="button" class="step-btn" data-key="charm" data-delta="-0.5" disabled>▼</button>
-            <button type="button" class="step-btn" data-key="charm" data-delta="0.5" disabled>▲</button>
+
+        <div class="criterion-box">
+          <div>
+            <div class="criterion-title">4. เสน่ห์ของเสียง</div>
+            <div class="criterion-hint">เต็ม 10.0 คะแนน (เพิ่ม/ลดทีละ 0.5)</div>
+          </div>
+          <div class="stepper-row">
+            <span id="valCharm" class="score-value">0.0</span>
+            <div class="stepper-btns">
+              <button type="button" class="step-btn" data-key="charm" data-delta="-0.5" disabled>▼</button>
+              <button type="button" class="step-btn" data-key="charm" data-delta="0.5" disabled>▲</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
     <div id="helperHint" style="font-size:0.82rem; color:var(--muted);">
-      กด "ให้คะแนน" เพื่อปลดล็อกแก้ไขคะแนน
+      กด "ให้คะแนน" หรือ "เปลี่ยนครูผู้ประเมิน" เพื่อเลือกชื่อครูและเปิดส่วนให้คะแนน
     </div>
   </section>
+</div>
+
+<div id="clipGuardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clipGuardTitle">
+  <div class="modal-card">
+    <div id="clipGuardTitle" class="modal-title">กรุณาบันทึกคะแนนก่อนเปลี่ยนคลิบ</div>
+    <div class="modal-desc">คุณกำลังอยู่ในโหมดให้คะแนน ต้องการบันทึกคะแนนปัจจุบันลงระบบก่อนเปลี่ยนคลิปหรือไม่?</div>
+    <div class="modal-actions">
+      <button id="modalSaveAndGoBtn" type="button" class="success">บันทึก</button>
+      <button id="modalContinueBtn" type="button" class="primary">ให้คะแนนต่อ</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -637,6 +700,8 @@ const CONTESTANTS = [
   { id: "015", name: "เรนโบว์ 4/2", videoUrl: "https://drive.google.com/file/d/1uIwyLwJCfFx7Zk6pN393KqqDfluceqfV/view?usp=drivesdk" },
   { id: "016", name: "ขนม 6/2", videoUrl: "https://drive.google.com/file/d/1oY6YZCXjHsJ6AGDdLuStuh4eLHKwLSCN/view?usp=drivesdk" }
 ];
+
+const TOP5_QUALIFYING_COUNT = 15;
 
 function escapeHtml(str) {
   return String(str || "")
@@ -698,14 +763,15 @@ function saveLocalCache(data) {
 let scoresState = loadLocalCache();
 let currentContestantIdx = 0;
 let currentTeacher = TEACHERS[0];
+let isSelectingTeacher = false;
 let isEditing = false;
 let hasUnsavedChanges = false;
 let draftScore = createEmptyScore();
 let isSyncing = false;
 let lastRenderedVideoKey = "";
+let pendingTargetContestantIdx = null;
+let pendingScrollToVideo = false;
 
-const contestantSelect = document.getElementById("contestantSelect");
-const teacherSelect = document.getElementById("teacherSelect");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 const refreshBtn = document.getElementById("refreshBtn");
@@ -714,16 +780,22 @@ const lastSyncText = document.getElementById("lastSyncText");
 const contestantHeading = document.getElementById("contestantHeading");
 const contestantMeta = document.getElementById("contestantMeta");
 const videoFrameWrap = document.getElementById("videoFrameWrap");
-const unsavedBanner = document.getElementById("unsavedBanner");
-const bannerSaveBtn = document.getElementById("bannerSaveBtn");
 const activeJudgeLabel = document.getElementById("activeJudgeLabel");
 const modePill = document.getElementById("modePill");
 const judgeTotalLabel = document.getElementById("judgeTotalLabel");
+const switchTeacherBtn = document.getElementById("switchTeacherBtn");
 const editToggleBtn = document.getElementById("editToggleBtn");
 const saveScoreBtn = document.getElementById("saveScoreBtn");
+const scoringCoverOverlay = document.getElementById("scoringCoverOverlay");
+const coverPromptText = document.getElementById("coverPromptText");
+const coverStartBtn = document.getElementById("coverStartBtn");
+const coverTeacherChoices = document.getElementById("coverTeacherChoices");
 const helperHint = document.getElementById("helperHint");
 const summaryTableBody = document.getElementById("summaryTableBody");
 const top5Container = document.getElementById("top5Container");
+const clipGuardModal = document.getElementById("clipGuardModal");
+const modalSaveAndGoBtn = document.getElementById("modalSaveAndGoBtn");
+const modalContinueBtn = document.getElementById("modalContinueBtn");
 
 function setSyncStatus(type, text) {
   syncBadge.className = "badge " + type;
@@ -755,6 +827,13 @@ function calcContestantTotal(studentId) {
     total += calcJudgeTotal(getScoreEntry(sid, t));
   }
   return Math.round(total * 10) / 10;
+}
+
+function hasAnyTeacherGradedAll15() {
+  const first15 = CONTESTANTS.slice(0, TOP5_QUALIFYING_COUNT);
+  return TEACHERS.some((teacher) =>
+    first15.every((c) => Boolean(getScoreEntry(c.id, teacher).graded))
+  );
 }
 
 function formatOneDecimal(num) {
@@ -794,14 +873,70 @@ function renderVideoStage(contestant) {
   videoFrameWrap.innerHTML = `<video controls playsinline preload="metadata" src="${escapeHtml(rawUrl)}"></video>`;
 }
 
+function selectTeacherAndEdit(chosenTeacher) {
+  currentTeacher = chosenTeacher;
+  const sid = normalizeId(CONTESTANTS[currentContestantIdx].id);
+  const existing = getScoreEntry(sid, currentTeacher);
+  draftScore = {
+    pitch: Number(existing.pitch) || 0,
+    articulation: Number(existing.articulation) || 0,
+    confidence: Number(existing.confidence) || 0,
+    charm: Number(existing.charm) || 0,
+    graded: true,
+    savedAt: existing.savedAt || 0
+  };
+  isSelectingTeacher = false;
+  isEditing = true;
+  hasUnsavedChanges = false;
+  renderUI();
+}
+
+function bindTeacherChoiceButtons(container) {
+  container.querySelectorAll(".teacher-choice-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const chosen = btn.getAttribute("data-teacher");
+      if (!chosen) return;
+      if (hasUnsavedChanges) {
+        alert('กรุณากด "บันทึกคะแนน" ก่อนเปลี่ยนครูผู้ประเมิน');
+        return;
+      }
+      selectTeacherAndEdit(chosen);
+    });
+  });
+}
+
+function renderScoringOverlay() {
+  const showOverlay = !isEditing;
+  scoringCoverOverlay.classList.toggle("hidden", !showOverlay);
+  if (!showOverlay) {
+    coverTeacherChoices.style.display = "none";
+    coverTeacherChoices.innerHTML = "";
+    return;
+  }
+
+  if (!isSelectingTeacher) {
+    coverPromptText.textContent = 'กดปุ่ม "ให้คะแนน" เพื่อเลือกชื่อครูและเปิดหน้าให้คะแนน';
+    coverStartBtn.style.display = "inline-block";
+    coverTeacherChoices.style.display = "none";
+    coverTeacherChoices.innerHTML = "";
+  } else {
+    coverPromptText.textContent = "เลือกชื่อครูที่จะให้คะแนน:";
+    coverStartBtn.style.display = "none";
+    coverTeacherChoices.style.display = "flex";
+    coverTeacherChoices.innerHTML = TEACHERS.map((t) => {
+      const activeClass = t === currentTeacher ? "teacher-choice-btn active" : "teacher-choice-btn";
+      return `<button type="button" class="${activeClass}" data-teacher="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
+    }).join("");
+    bindTeacherChoiceButtons(coverTeacherChoices);
+  }
+}
+
 function renderUI() {
   const contestant = CONTESTANTS[currentContestantIdx];
   const sid = normalizeId(contestant.id);
   const storedEntry = getScoreEntry(sid, currentTeacher);
   const activeEntry = isEditing ? draftScore : storedEntry;
 
-  contestantSelect.value = sid;
-  teacherSelect.value = currentTeacher;
   prevBtn.disabled = currentContestantIdx <= 0;
   nextBtn.disabled = currentContestantIdx >= CONTESTANTS.length - 1;
 
@@ -814,14 +949,21 @@ function renderUI() {
   if (isEditing) {
     modePill.className = "mode-pill edit";
     modePill.textContent = "โหมดกำลังให้คะแนน (แก้ไขได้)";
-    editToggleBtn.textContent = "ยกเลิกแก้ไข";
-    helperHint.textContent = "ปรับคะแนนแต่ละหมวดทีละ 0.5 (เต็ม 10.0 ต่อหมวด) แล้วกด 'บันทึกคะแนน' เพื่อส่งขึ้น Google Sheet";
+    editToggleBtn.textContent = "ยกเลิกให้คะแนน";
+    helperHint.textContent = "ปรับคะแนนแต่ละหมวดทีละ 0.5 (เต็ม 10.0 ต่อหมวด) แล้วกด 'บันทึกคะแนน' ก่อนเปลี่ยนคลิป";
+  } else if (isSelectingTeacher) {
+    modePill.className = "mode-pill view";
+    modePill.textContent = "กรุณาเลือกชื่อครูผู้ประเมิน";
+    editToggleBtn.textContent = "ปิดตัวเลือกครู";
+    helperHint.textContent = "คลิกเลือกชื่อครูผู้ประเมินเพื่อเปิดหน้าให้คะแนน";
   } else {
     modePill.className = "mode-pill view";
     modePill.textContent = "โหมดดูคะแนน (แก้ไขไม่ได้)";
     editToggleBtn.textContent = "ให้คะแนน";
-    helperHint.textContent = 'กด "ให้คะแนน" เพื่อปลดล็อกแก้ไขคะแนน';
+    helperHint.textContent = 'กด "ให้คะแนน" หรือ "เปลี่ยนครูผู้ประเมิน" เพื่อเลือกชื่อครูและเปิดส่วนให้คะแนน';
   }
+
+  renderScoringOverlay();
 
   document.getElementById("valPitch").textContent = formatOneDecimal(activeEntry.pitch);
   document.getElementById("valArticulation").textContent = formatOneDecimal(activeEntry.articulation);
@@ -835,25 +977,24 @@ function renderUI() {
   });
 
   saveScoreBtn.disabled = !isEditing || !hasUnsavedChanges;
-  unsavedBanner.classList.toggle("show", hasUnsavedChanges);
 
   renderSummary();
 }
 
 function renderSummary() {
-  const ranked = CONTESTANTS.map((c) => {
-    const sid = normalizeId(c.id);
-    return {
-      id: sid,
-      name: c.name,
-      total: calcContestantTotal(sid)
-    };
-  }).sort((a, b) => b.total - a.total || Number(a.id) - Number(b.id));
-
-  const hasAnyScore = ranked.some((item) => item.total > 0);
-  if (!hasAnyScore) {
+  const canShowTop5 = hasAnyTeacherGradedAll15();
+  if (!canShowTop5) {
     top5Container.innerHTML = `<div class="top5-item"><span>รอผลคะแนน</span><span>0.0 / 160.0</span></div>`;
   } else {
+    const ranked = CONTESTANTS.map((c) => {
+      const sid = normalizeId(c.id);
+      return {
+        id: sid,
+        name: c.name,
+        total: calcContestantTotal(sid)
+      };
+    }).sort((a, b) => b.total - a.total || Number(a.id) - Number(b.id));
+
     top5Container.innerHTML = ranked
       .slice(0, 5)
       .map((item, idx) => `
@@ -881,17 +1022,39 @@ function renderSummary() {
       const targetSid = tr.getAttribute("data-sid");
       const foundIdx = CONTESTANTS.findIndex((item) => normalizeId(item.id) === targetSid);
       if (foundIdx >= 0) {
-        if (hasUnsavedChanges && !confirm("มีคะแนนที่ยังไม่ได้บันทึก ต้องการเปลี่ยนผู้เข้าประกวดใช่หรือไม่?")) {
-          return;
-        }
-        isEditing = false;
-        hasUnsavedChanges = false;
-        currentContestantIdx = foundIdx;
-        renderUI();
-        document.querySelector(".controls-card").scrollIntoView({ behavior: "smooth" });
+        requestNavigateToContestant(foundIdx, true);
       }
     });
   });
+}
+
+function executeSwitchContestant(targetIdx, shouldScroll) {
+  if (targetIdx < 0 || targetIdx >= CONTESTANTS.length) return;
+  isSelectingTeacher = false;
+  isEditing = false;
+  hasUnsavedChanges = false;
+  currentContestantIdx = targetIdx;
+  renderUI();
+  if (shouldScroll) {
+    document.querySelector(".video-stage").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function requestNavigateToContestant(targetIdx, shouldScroll = false) {
+  if (targetIdx < 0 || targetIdx >= CONTESTANTS.length) return;
+  if (isEditing || hasUnsavedChanges) {
+    pendingTargetContestantIdx = targetIdx;
+    pendingScrollToVideo = shouldScroll;
+    clipGuardModal.classList.add("show");
+    return;
+  }
+  executeSwitchContestant(targetIdx, shouldScroll);
+}
+
+function closeClipGuardModal() {
+  clipGuardModal.classList.remove("show");
+  pendingTargetContestantIdx = null;
+  pendingScrollToVideo = false;
 }
 
 function mergeRemoteScores(remoteScoresData) {
@@ -928,7 +1091,7 @@ function mergeRemoteScores(remoteScoresData) {
         articulation: remoteArt,
         confidence: remoteConf,
         charm: remoteCharm,
-        graded: remoteGraded,
+        graded: remoteGraded || localEntry.graded || false,
         savedAt: localEntry.savedAt || 0
       };
     }
@@ -985,6 +1148,7 @@ async function persistScoreToSheet() {
   };
   saveLocalCache(scoresState);
 
+  isSelectingTeacher = false;
   isEditing = false;
   hasUnsavedChanges = false;
   setSyncStatus("warn", "กำลังบันทึกลงชีต...");
@@ -1006,79 +1170,64 @@ async function persistScoreToSheet() {
   }
 }
 
-function initSelectors() {
-  contestantSelect.innerHTML = CONTESTANTS.map((c) => {
-    const sid = normalizeId(c.id);
-    return `<option value="${sid}">${Number(sid)}. ${escapeHtml(c.name)}</option>`;
-  }).join("");
-
-  teacherSelect.innerHTML = TEACHERS.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-}
-
-contestantSelect.addEventListener("change", () => {
-  if (hasUnsavedChanges && !confirm("มีคะแนนที่ยังไม่ได้บันทึก ต้องการเปลี่ยนผู้เข้าประกวดใช่หรือไม่?")) {
-    contestantSelect.value = normalizeId(CONTESTANTS[currentContestantIdx].id);
-    return;
-  }
-  const idx = CONTESTANTS.findIndex((c) => normalizeId(c.id) === contestantSelect.value);
-  if (idx >= 0) {
-    isEditing = false;
-    hasUnsavedChanges = false;
-    currentContestantIdx = idx;
-    renderUI();
-  }
-});
-
-teacherSelect.addEventListener("change", () => {
-  if (hasUnsavedChanges && !confirm("มีคะแนนที่ยังไม่ได้บันทึก ต้องการเปลี่ยนผู้ให้คะแนนใช่หรือไม่?")) {
-    teacherSelect.value = currentTeacher;
-    return;
-  }
-  isEditing = false;
-  hasUnsavedChanges = false;
-  currentTeacher = teacherSelect.value;
-  renderUI();
-});
-
 prevBtn.addEventListener("click", () => {
   if (currentContestantIdx <= 0) return;
-  if (hasUnsavedChanges && !confirm("มีคะแนนที่ยังไม่ได้บันทึก ต้องการเปลี่ยนผู้เข้าประกวดใช่หรือไม่?")) return;
-  isEditing = false;
-  hasUnsavedChanges = false;
-  currentContestantIdx -= 1;
-  renderUI();
+  requestNavigateToContestant(currentContestantIdx - 1, false);
 });
 
 nextBtn.addEventListener("click", () => {
   if (currentContestantIdx >= CONTESTANTS.length - 1) return;
-  if (hasUnsavedChanges && !confirm("มีคะแนนที่ยังไม่ได้บันทึก ต้องการเปลี่ยนผู้เข้าประกวดใช่หรือไม่?")) return;
-  isEditing = false;
-  hasUnsavedChanges = false;
-  currentContestantIdx += 1;
+  requestNavigateToContestant(currentContestantIdx + 1, false);
+});
+
+modalSaveAndGoBtn.addEventListener("click", async () => {
+  const nextIdx = pendingTargetContestantIdx;
+  const shouldScroll = pendingScrollToVideo;
+  closeClipGuardModal();
+  await persistScoreToSheet();
+  if (typeof nextIdx === "number") {
+    executeSwitchContestant(nextIdx, shouldScroll);
+  }
+});
+
+modalContinueBtn.addEventListener("click", () => {
+  closeClipGuardModal();
+});
+
+switchTeacherBtn.addEventListener("click", () => {
+  if (hasUnsavedChanges) {
+    alert('กรุณากด "บันทึกคะแนน" ก่อนเปลี่ยนครูผู้ประเมิน');
+    return;
+  }
+  if (isEditing) {
+    isEditing = false;
+    isSelectingTeacher = true;
+    renderUI();
+    return;
+  }
+  isSelectingTeacher = !isSelectingTeacher;
   renderUI();
 });
 
 editToggleBtn.addEventListener("click", () => {
-  if (!isEditing) {
-    const sid = normalizeId(CONTESTANTS[currentContestantIdx].id);
-    const existing = getScoreEntry(sid, currentTeacher);
-    draftScore = {
-      pitch: Number(existing.pitch) || 0,
-      articulation: Number(existing.articulation) || 0,
-      confidence: Number(existing.confidence) || 0,
-      charm: Number(existing.charm) || 0,
-      graded: true,
-      savedAt: existing.savedAt || 0
-    };
-    isEditing = true;
-    hasUnsavedChanges = false;
+  if (!isEditing && !isSelectingTeacher) {
+    isSelectingTeacher = true;
+    renderUI();
+  } else if (isSelectingTeacher && !isEditing) {
+    isSelectingTeacher = false;
     renderUI();
   } else {
-    if (hasUnsavedChanges && !confirm("ยกเลิกคะแนนที่แก้ไขอยู่ใช่หรือไม่?")) return;
+    if (hasUnsavedChanges && !confirm("มีคะแนนที่ยังไม่ได้บันทึก ต้องการยกเลิกการให้คะแนนใช่หรือไม่?")) return;
     isEditing = false;
+    isSelectingTeacher = false;
     hasUnsavedChanges = false;
     renderUI();
   }
+});
+
+coverStartBtn.addEventListener("click", () => {
+  isSelectingTeacher = true;
+  renderUI();
 });
 
 document.querySelectorAll(".step-btn").forEach((btn) => {
@@ -1097,14 +1246,12 @@ document.querySelectorAll(".step-btn").forEach((btn) => {
 });
 
 saveScoreBtn.addEventListener("click", persistScoreToSheet);
-bannerSaveBtn.addEventListener("click", persistScoreToSheet);
 refreshBtn.addEventListener("click", () => fetchLatestScores(true));
 
-initSelectors();
 renderUI();
 fetchLatestScores(false);
 setInterval(() => {
-  if (!isEditing && !hasUnsavedChanges) {
+  if (!isEditing && !isSelectingTeacher && !hasUnsavedChanges) {
     fetchLatestScores(false);
   }
 }, POLL_INTERVAL_MS);
