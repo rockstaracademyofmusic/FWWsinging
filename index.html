@@ -144,6 +144,105 @@
     color: #fff;
   }
 
+  .summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .summary-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .top5-box {
+    background: var(--bg-card-2);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .top5-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 8px;
+  }
+
+  .top5-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+
+  .top5-item {
+    background: rgba(11, 16, 32, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--bg-card-2);
+    color: var(--muted);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  th:last-child, td:last-child {
+    text-align: right;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr.clickable-row {
+    cursor: pointer;
+  }
+
+  tr.clickable-row:hover td {
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .score-pill {
+    font-weight: 700;
+    color: #5eead4;
+  }
+
   .controls-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -234,7 +333,7 @@
     padding: 24px;
     text-align: center;
     color: var(--muted);
-    max-width: 520px;
+    max-width: 540px;
     line-height: 1.6;
   }
 
@@ -360,100 +459,6 @@
     padding: 0;
     font-size: 1rem;
   }
-
-  .summary-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .summary-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .top5-box {
-    background: var(--bg-card-2);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-
-  .top5-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--accent-2);
-    margin-bottom: 8px;
-  }
-
-  .top5-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 8px;
-    font-size: 0.88rem;
-  }
-
-  .top5-item {
-    background: rgba(11, 16, 32, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 10px;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .table-wrap {
-    overflow-x: auto;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  th, td {
-    padding: 11px 14px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-
-  th {
-    background: var(--bg-card-2);
-    color: var(--muted);
-    font-weight: 700;
-  }
-
-  th:last-child, td:last-child {
-    text-align: right;
-  }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  tr.clickable-row {
-    cursor: pointer;
-  }
-
-  tr.clickable-row:hover td {
-    background: rgba(56, 189, 248, 0.08);
-  }
-
-  .score-pill {
-    font-weight: 700;
-    color: #5eead4;
-  }
 </style>
 </head>
 <body>
@@ -468,6 +473,32 @@
       <button id="refreshBtn" type="button">↻ ดึงคะแนนล่าสุด</button>
     </div>
   </header>
+
+  <section class="summary-card">
+    <div class="summary-header">
+      <h2 style="font-size:1.1rem; font-weight:700;">สรุปผลคะแนน</h2>
+      <span style="font-size:0.82rem; color:var(--muted);">คลิกที่แถวผู้เข้าประกวดเพื่อข้ามไปดูวิดีโอและประเมินคะแนน</span>
+    </div>
+
+    <div class="top5-box">
+      <div class="top5-title">🏆 5 อันดับแรก</div>
+      <div id="top5Container" class="top5-list">
+        <div class="top5-item"><span>รอผลคะแนน</span><span>0.0 / 160.0</span></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ผู้เข้าประกวด (ชื่อ / ชั้น)</th>
+            <th>คะแนนรวม</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="controls-card">
     <div class="field">
@@ -495,11 +526,7 @@
       </div>
       <div style="font-size:0.82rem; color:var(--muted);" id="lastSyncText">กำลังเตรียมเชื่อมต่อ...</div>
     </div>
-    <div id="videoFrameWrap" class="video-frame-wrap">
-      <div class="video-placeholder">
-        ยังไม่ได้ระบุลิงก์วิดีโอสำหรับผู้เข้าประกวดนี้ สามารถเพิ่ม URL วิดีโอในรายการ <code>CONTESTANTS</code> ของไฟล์ <code>index.html</code> ได้ทันที
-      </div>
-    </div>
+    <div id="videoFrameWrap" class="video-frame-wrap"></div>
   </section>
 
   <div id="unsavedBanner" class="unsaved-banner">
@@ -582,32 +609,6 @@
       กด "ให้คะแนน" เพื่อปลดล็อกแก้ไขคะแนน
     </div>
   </section>
-
-  <section class="summary-card">
-    <div class="summary-header">
-      <h2 style="font-size:1.1rem; font-weight:700;">สรุปผลคะแนน</h2>
-      <span style="font-size:0.82rem; color:var(--muted);">คลิกที่แถวผู้เข้าประกวดเพื่อข้ามไปดูวิดีโอและคะแนน</span>
-    </div>
-
-    <div class="top5-box">
-      <div class="top5-title">🏆 5 อันดับแรก</div>
-      <div id="top5Container" class="top5-list">
-        <div class="top5-item"><span>รอผลคะแนน</span><span>0.0 / 160.0</span></div>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ผู้เข้าประกวด (ชื่อ / ชั้น)</th>
-            <th>คะแนนรวม</th>
-          </tr>
-        </thead>
-        <tbody id="summaryTableBody"></tbody>
-      </table>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -619,18 +620,47 @@ const LOCAL_GUARD_MS = 15000;
 const TEACHERS = ["ครูนะ", "ครูอ๋อง", "ครูก้อง", "ครูแม็ก"];
 
 const CONTESTANTS = [
-  { id: "001", name: "ต้นปาล์ม 5/1", videoUrl: "" },
-  { id: "002", name: "ใบพาย 6/2", videoUrl: "" },
-  { id: "003", name: "นลิน ป. 6/1", videoUrl: "" },
-  { id: "004", name: "แป้งหอม 3/1", videoUrl: "" },
-  { id: "005", name: "ชราป 3/1", videoUrl: "" },
-  { id: "006", name: "สเกล 3/1", videoUrl: "" },
-  { id: "007", name: "ใยไหม 4/2", videoUrl: "" },
-  { id: "008", name: "เกตุแก้ว 6/1", videoUrl: "" },
-  { id: "009", name: "โบนัส 3/3", videoUrl: "" },
+  { id: "001", name: "ต้นปาล์ม 5/1", videoUrl: "https://drive.google.com/file/d/1DUZ6sXYISPPKtsKQBkbMQFwCM4g0nlxX/view?usp=drivesdk" },
+  { id: "002", name: "ใบพาย 6/2", videoUrl: "https://drive.google.com/file/d/1LiCyEdevJrTVWDy7RY7g4p0oR_0E7yts/view?usp=drivesdk" },
+  { id: "003", name: "นลิน ป. 6/1", videoUrl: "https://drive.google.com/file/d/1QCRt8XKaqfrslIDbYQGoLMdH_ECpTvAW/view?usp=drivesdk" },
+  { id: "004", name: "แป้งหอม 3/1", videoUrl: "https://drive.google.com/file/d/1a4qNdGcQbK2fp33kF9NC3-hT5f3YipRU/view?usp=drivesdk" },
+  { id: "005", name: "ชราป 3/1", videoUrl: "https://drive.google.com/file/d/1mGKveP8yP3DLSiXuIuxNK3Z-NROZHj3o/view?usp=drivesdk" },
+  { id: "006", name: "สเกล 3/1", videoUrl: "https://drive.google.com/file/d/1cmb7ooeSRt8X-W6Y6JdkxLCUsC1CIAJJ/view?usp=drivesdk" },
+  { id: "007", name: "ใยไหม 4/2", videoUrl: "https://drive.google.com/file/d/1r1qQpJxSdyFQSSiGO4aFxMdK1UnVFcC5/view?usp=drivesdk" },
+  { id: "008", name: "เกตุแก้ว 6/1", videoUrl: "https://drive.google.com/file/d/1epvQ6h_elHbBh1BDAo97mjL5ROFVtNpO/view?usp=drivesdk" },
+  { id: "009", name: "โบนัส 3/3", videoUrl: "https://drive.google.com/file/d/1XbPXDtZalpwADmmJa_B2ow3z4GYLvbyN/view?usp=drivesdk" },
   { id: "010", name: "นนน 5/1", videoUrl: "" },
-  { id: "011", name: "จูเนียร์ 5/1", videoUrl: "" }
+  { id: "011", name: "จูเนียร์ 5/1", videoUrl: "https://drive.google.com/file/d/1KzrBgn3BrUkU7AklOEMkbzGhArknaBsG/view?usp=drivesdk" },
+  { id: "012", name: "แบม 5/1", videoUrl: "https://drive.google.com/file/d/1rkxtcsu4p6PmJZqRRP_uKbCfm2lRFXad/view?usp=drivesdk" },
+  { id: "013", name: "พิตต้า 6/3", videoUrl: "https://drive.google.com/file/d/15VPibRn7ccOZ5eDfk26kGJ9Irh6CSsmw/view?usp=drivesdk" },
+  { id: "014", name: "ติวเตอร์ 4/1", videoUrl: "https://drive.google.com/file/d/1rlMSLzFOHkmDfNSOvaB2FYnj900cCzCC/view?usp=drivesdk" },
+  { id: "015", name: "เรนโบว์ 4/2", videoUrl: "https://drive.google.com/file/d/1uIwyLwJCfFx7Zk6pN393KqqDfluceqfV/view?usp=drivesdk" },
+  { id: "016", name: "ขนม 6/2", videoUrl: "https://drive.google.com/file/d/1oY6YZCXjHsJ6AGDdLuStuh4eLHKwLSCN/view?usp=drivesdk" }
 ];
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function extractYouTubeId(url) {
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i
+  );
+  return match ? match[1] : "";
+}
+
+function extractGoogleDriveId(url) {
+  const fileMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+  if (fileMatch) return fileMatch[1];
+
+  const idParamMatch = url.match(/drive\.google\.com\/(?:open|uc|preview)\?.*[?&]id=([A-Za-z0-9_-]+)/i);
+  return idParamMatch ? idParamMatch[1] : "";
+}
 
 function normalizeId(id) {
   const digits = String(id || "").replace(/\D/g, "");
@@ -672,6 +702,7 @@ let isEditing = false;
 let hasUnsavedChanges = false;
 let draftScore = createEmptyScore();
 let isSyncing = false;
+let lastRenderedVideoKey = "";
 
 const contestantSelect = document.getElementById("contestantSelect");
 const teacherSelect = document.getElementById("teacherSelect");
@@ -731,30 +762,36 @@ function formatOneDecimal(num) {
 }
 
 function renderVideoStage(contestant) {
-  const url = (contestant.videoUrl || "").trim();
-  if (!url) {
+  const rawUrl = (contestant.videoUrl || "").trim();
+  const videoKey = `${contestant.id}|${rawUrl}`;
+  if (videoKey === lastRenderedVideoKey) return;
+  lastRenderedVideoKey = videoKey;
+
+  const safeName = escapeHtml(contestant.name);
+  if (!rawUrl) {
     videoFrameWrap.innerHTML = `
       <div class="video-placeholder">
-        ยังไม่ได้ระบุลิงก์วิดีโอสำหรับ <strong>${contestant.name}</strong><br/>
-        สามารถเพิ่ม URL ในรายการ <code>CONTESTANTS</code> ของไฟล์ <code>index.html</code> ได้ทันที
+        ยังไม่ได้อัปโหลดไฟล์วิดีโอของ <strong>${safeName}</strong> ในโฟลเดอร์ Google Drive
       </div>
     `;
     return;
   }
 
-  const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
-  if (ytMatch) {
-    videoFrameWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  const ytId = extractYouTubeId(rawUrl);
+  if (ytId) {
+    const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}`;
+    videoFrameWrap.innerHTML = `<iframe src="${embedSrc}" title="วิดีโอ ${safeName}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     return;
   }
 
-  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-  if (driveMatch) {
-    videoFrameWrap.innerHTML = `<iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview" allow="autoplay"></iframe>`;
+  const driveId = extractGoogleDriveId(rawUrl);
+  if (driveId) {
+    const previewSrc = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
+    videoFrameWrap.innerHTML = `<iframe src="${previewSrc}" title="วิดีโอ ${safeName}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     return;
   }
 
-  videoFrameWrap.innerHTML = `<video controls preload="metadata" src="${url}"></video>`;
+  videoFrameWrap.innerHTML = `<video controls playsinline preload="metadata" src="${escapeHtml(rawUrl)}"></video>`;
 }
 
 function renderUI() {
@@ -821,7 +858,7 @@ function renderSummary() {
       .slice(0, 5)
       .map((item, idx) => `
         <div class="top5-item">
-          <span>#${idx + 1} ${item.name}</span>
+          <span>#${idx + 1} ${escapeHtml(item.name)}</span>
           <span class="score-pill">${formatOneDecimal(item.total)} / 160.0</span>
         </div>
       `)
@@ -833,7 +870,7 @@ function renderSummary() {
     const total = calcContestantTotal(sid);
     return `
       <tr class="clickable-row" data-sid="${sid}">
-        <td>${Number(sid)}. ${c.name}</td>
+        <td>${Number(sid)}. ${escapeHtml(c.name)}</td>
         <td><span class="score-pill">${formatOneDecimal(total)} / 160.0</span></td>
       </tr>
     `;
@@ -851,7 +888,7 @@ function renderSummary() {
         hasUnsavedChanges = false;
         currentContestantIdx = foundIdx;
         renderUI();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.querySelector(".controls-card").scrollIntoView({ behavior: "smooth" });
       }
     });
   });
@@ -972,10 +1009,10 @@ async function persistScoreToSheet() {
 function initSelectors() {
   contestantSelect.innerHTML = CONTESTANTS.map((c) => {
     const sid = normalizeId(c.id);
-    return `<option value="${sid}">${Number(sid)}. ${c.name}</option>`;
+    return `<option value="${sid}">${Number(sid)}. ${escapeHtml(c.name)}</option>`;
   }).join("");
 
-  teacherSelect.innerHTML = TEACHERS.map((t) => `<option value="${t}">${t}</option>`).join("");
+  teacherSelect.innerHTML = TEACHERS.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
 }
 
 contestantSelect.addEventListener("change", () => {
